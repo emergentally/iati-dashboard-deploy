@@ -25,7 +25,8 @@ module.exports = {
         NUXT_PUBLIC_SITE_PASSWORD: '{{ site_password }}',
         NUXT_PUBLIC_AUTH_CLIENT_ID: '{{ auth_client_id }}',
         NUXT_PUBLIC_AUTH_BASE_URL: '{{ auth_base_url }}',
-        NUXT_PUBLIC_AUTH_SCOPE: '{{ auth_scope }}'
+        NUXT_PUBLIC_AUTH_SCOPE: '{{ auth_scope }}',
+        NUXT_PUBLIC_ALL_ORGS_EMAILS: '{{ all_orgs_emails }}',
       }
     }
   ]

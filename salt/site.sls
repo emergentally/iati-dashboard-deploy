@@ -166,6 +166,7 @@ site-node-install:
         auth_client_id: {{ pillar.get('auth_client_id', '') }}
         auth_base_url: {{ pillar.get('auth_base_url', '') }}
         auth_scope: {{ pillar.get('auth_scope', '') }}
+        all_orgs_emails: {{ pillar.get('all_orgs_emails', '') }}
     - require:
       - git: {{ codedir }}
 
