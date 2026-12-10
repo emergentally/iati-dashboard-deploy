@@ -21,6 +21,7 @@ module.exports = {
         // these are set here rather than by editing nuxt.config.ts - the
         // deployed checkout then matches the repository exactly.
         NUXT_PUBLIC_DASHBOARD_BASE: '{{ dashboard_base }}',
+        NUXT_PUBLIC_ADJUSTED_BASE: '{{ adjusted_base }}',
         NUXT_PUBLIC_RYD_BASE: '{{ ryd_base }}',
         NUXT_PUBLIC_SITE_PASSWORD: '{{ site_password }}',
         NUXT_PUBLIC_AUTH_CLIENT_ID: '{{ auth_client_id }}',

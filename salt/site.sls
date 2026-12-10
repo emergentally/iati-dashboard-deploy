@@ -166,6 +166,7 @@ site-node-install:
         pm2_port: {{ pm2_port | string }}
         name: {{ name }}
         dashboard_base: {{ pillar.get('dashboard_base', '') }}
+        adjusted_base: {{ pillar.get('adjusted_base', '') }}
         ryd_base: {{ pillar.get('ryd_base', '') }}
         site_password: {{ pillar.get('site_password', '') }}
         auth_client_id: {{ pillar.get('auth_client_id', '') }}
@@ -258,6 +259,7 @@ servername: {{ servername }}
 serveraliases: {{ serveraliases }}
 pm2_port: {{ pm2_port }}
 https: {{ https }}
+adjusted_upstream: {{ pillar.get('adjusted_upstream', '') }}
 {% endset %}
 
 /etc/nginx/sites-available/{{ name }}.conf:
