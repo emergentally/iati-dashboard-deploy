@@ -35,7 +35,7 @@ node_version: '24'
 # than editing nuxt.config.ts keeps the deployed checkout identical to the
 # repository.
 
-dashboard_base: 'https://dev-dashboard.iatistandard.org'
+dashboard_base: 'https://dev2-dashboard.iatistandard.org'
 
 # Register Your Data.
 ryd_base: 'https://api.registeryourdata.iatistandard.org'
