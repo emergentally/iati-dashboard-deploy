@@ -35,7 +35,13 @@ node_version: '24'
 # than editing nuxt.config.ts keeps the deployed checkout identical to the
 # repository.
 
-dashboard_base: 'https://dev-dashboard.iatistandard.org'
+dashboard_base: 'https://dev2-dashboard.iatistandard.org'
+
+# Adjusted figures laid over the Dashboard's own. nginx relays
+# adjusted_upstream at /adjustments/ on this site, so browsers only need to
+# reach this site, not GitHub. adjusted_base points the app at the relay.
+adjusted_upstream: 'https://emergentally.github.io/iati-dashboard-adjustments'
+adjusted_base: 'https://preview-dashboard.iatistandard.org/adjustments'
 
 # Register Your Data.
 ryd_base: 'https://api.registeryourdata.iatistandard.org'

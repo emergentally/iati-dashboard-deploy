@@ -17,10 +17,34 @@ pm2 restarted — but only if something actually changed.
 
 ## Prerequisites
 
-- `salt-ssh` on your machine (`apt install salt-ssh` / `brew install saltstack`)
+- Python 3.10, for salt-ssh (see "Local environment" below)
 - root SSH access to the target host
 - DNS for your hostname already pointing at the host, if you want a
   certificate — certbot validates over HTTP and will fail otherwise
+
+## Local environment
+
+salt-ssh runs from a virtualenv in this repo, as your own user rather than
+root:
+
+```bash
+virtualenv .ve -p python3.10
+source .ve/bin/activate
+pip install -r requirements.txt
+./setup_for_non_root.sh
+```
+
+`setup_for_non_root.sh` links `~/.ssh/id_ed25519` in as salt-ssh's key, and
+writes `salt-config/master.d/localuser.conf` so salt-ssh keeps its cache and
+logs in this repo instead of `/var`. Edit the script first if a different key
+gets you into the host. Everything it creates is gitignored; the logs can
+include the site password.
+
+Check the connection with:
+
+```bash
+salt-ssh -i dashboard-preview test.ping
+```
 
 ## Setup
 
@@ -76,6 +100,7 @@ here:
 ## Deploying
 
 ```bash
+source .ve/bin/activate
 ./up.sh dashboard-preview
 ```
 
@@ -97,6 +122,8 @@ before lifting the flag.
 ```
 up.sh                        deploy one target
 Saltfile                     points salt-ssh at salt-config/
+requirements.txt             salt version for the virtualenv
+setup_for_non_root.sh        local salt-ssh config and key
 salt-config/roster           which host, how to reach it
 pillar/dashboard_preview.sls all site-specific values
 salt/top.sls                 which states apply to which target

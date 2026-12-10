@@ -116,6 +116,11 @@ site-node-install:
       - ssh_known_hosts: /home/{{ user }}/.ssh/known_hosts
 {% endif %}
 
+# .output-latest/.commit records the commit that was last built successfully.
+# Install and build run whenever the checkout differs from it, so a failed
+# build is retried on the next run even if nothing new has been pushed.
+{% set built_current_commit = 'test "$(git rev-parse HEAD)" = "$(cat .output-latest/.commit 2>/dev/null)"' %}
+
 {{ codedir }}install-packages:
   cmd.run:
     - name: |
@@ -125,9 +130,9 @@ site-node-install:
     - runas: {{ user }}
     - cwd: {{ codedir }}
     - shell: /bin/bash
+    - unless: {{ built_current_commit }}
     - require:
       - cmd: site-node-install
-    - onchanges:
       - git: {{ codedir }}
 
 # Build into .output, then swap .output-latest in one step. pm2 serves
@@ -140,15 +145,15 @@ site-node-install:
         set -e
         . "$HOME/.nvm/nvm.sh" && nvm use {{ node_version }}
         npm run build
+        git rev-parse HEAD > .output/.commit
         rm -rf .output-latest
         cp -r .output .output-latest
     - runas: {{ user }}
     - cwd: {{ codedir }}
     - shell: /bin/bash
+    - unless: {{ built_current_commit }}
     - require:
       - cmd: {{ codedir }}install-packages
-    - onchanges:
-      - git: {{ codedir }}
 
 ##################################################################### pm2
 {{ codedir }}ecosystem.config.cjs:
@@ -161,6 +166,7 @@ site-node-install:
         pm2_port: {{ pm2_port | string }}
         name: {{ name }}
         dashboard_base: {{ pillar.get('dashboard_base', '') }}
+        adjusted_base: {{ pillar.get('adjusted_base', '') }}
         ryd_base: {{ pillar.get('ryd_base', '') }}
         site_password: {{ pillar.get('site_password', '') }}
         auth_client_id: {{ pillar.get('auth_client_id', '') }}
@@ -253,6 +259,7 @@ servername: {{ servername }}
 serveraliases: {{ serveraliases }}
 pm2_port: {{ pm2_port }}
 https: {{ https }}
+adjusted_upstream: {{ pillar.get('adjusted_upstream', '') }}
 {% endset %}
 
 /etc/nginx/sites-available/{{ name }}.conf:
